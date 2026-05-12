@@ -1,0 +1,106 @@
+<!doctype html>
+<html class="no-js" lang="">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+  <link rel="stylesheet" href="css/style.css">
+  <meta name="description" content="">
+
+  <meta property="og:title" content="">
+  <meta property="og:type" content="">
+  <meta property="og:url" content="">
+  <meta property="og:image" content="">
+  <meta property="og:image:alt" content="">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.png">
+  <meta name="theme-color" content="#fafafa">
+</head>
+
+<body>
+ <header>
+   <h1>Shop</h1>
+ </header>
+ <main>
+   <h2>Просто магазин для додавання товарів</h2>
+ </main>
+ <section id="cards">
+
+ </section>
+ <section id="form">
+   <label for="name" id="first">Назва:</label>
+   <input id="name" type="text" placeholder="Введіть назву...">
+
+   <label for="image" id="second">Зображення:</label>
+   <input id="image" type="url" placeholder="Надайте посилання на зоображення...">
+
+   <label for="price" id="third">Ціна:</label>
+   <input id="price" type="text" placeholder="Введіть ціну...">
+
+   <label for="discount" id="fourth">Знижка %:</label>
+   <input id="discount" type="text" placeholder="Введіть знижку...">
+   <button onclick="card()"> Додати товар </button>
+   <script>
+     "use strict";
+     function card(){
+       let n = document.getElementById("name").value;
+       let image1 = document.getElementById("image").value;
+       let price1 = document.getElementById("price").value;
+       let discount1 = document.getElementById("discount").value;
+       let cards = document.getElementById("cards");
+
+       let c = document.createElement("div");
+       let p = document.createElement("p");
+       p.textContent = n;
+       p.id="title";
+
+       let img1 = document.createElement("img");
+       img1.setAttribute("src", image1);
+       img1.style.width="60%";
+       img1.style.borderRadius="3px";
+
+       let pr = document.createElement("p");
+       pr.textContent = price1;
+       pr.id="value";
+       let ds = document.createElement("p");
+       ds.textContent = "-"+discount1+"%";
+       ds.id="offer";
+       ds.style.position = "relative";
+       ds.style.top="-100px";
+       ds.style.left="50px";
+
+       let b=document.createElement("button");
+       b.id="add";
+       b.textContent="add to shop";
+       c.style.display = "flex";
+       c.style.flexDirection = "column";
+       c.style.justifyContent = "space-between"; // равномерное распределение
+       c.style.alignItems = "center";
+       c.style.width = "200px";
+       c.style.background = "#0c750c";
+       c.style.border = "5px solid  ";
+       c.style.borderColor = "#095c09";
+       c.style.borderRadius = "5px";
+       c.style.marginLeft = "5px";
+       c.style.marginTop = "5px";
+       c.appendChild(p);
+       c.appendChild(img1);
+       c.appendChild(pr);
+       c.appendChild(ds);
+       c.appendChild(b);
+
+       cards.appendChild(c);
+     }
+
+   </script>
+
+
+ </section>
+  <script src="js/app.js"></script>
+<footer></footer>
+</body>
+
+</html>
